@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Море Антильское — пиратская RP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-black: #120f0b;
+    --storm-teal: #1b2b2c;
+    --storm-teal-2: #24373a;
+    --parchment: #e8dcc3;
+    --parchment-dim: #cfc19e;
+    --brass: #a97c3f;
+    --brass-bright: #c99a55;
+    --wine: #6e2323;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ink-black);
+    color: var(--parchment);
+    font-family: 'EB Garamond', serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1408 / 768;
+    max-height: 78vh;
+    min-height: 320px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--ink-black);
+  }
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(6,5,4,1) 0%, rgba(6,5,4,0.94) 22%, rgba(6,5,4,0.62) 46%, rgba(6,5,4,0.18) 68%, rgba(6,5,4,0.3) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px 24px 48px;
+    width: 100%;
+    background: linear-gradient(to top, rgba(6,5,4,0.75) 0%, rgba(6,5,4,0.45) 55%, rgba(6,5,4,0) 100%);
+  }
+  .hero-eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--brass-bright);
+    margin: 0 0 10px;
+  }
+  .hero h1 {
+    font-family: 'Pirata One', serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 12vw, 4.4rem);
+    line-height: 0.98;
+    margin: 0 0 14px;
+    color: var(--parchment);
+    text-shadow: 0 3px 18px rgba(0,0,0,0.6);
+    letter-spacing: 0.01em;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    max-width: 34ch;
+    color: var(--parchment-dim);
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+  }
+
+  /* torn edge divider */
+  .torn {
+    position: relative;
+    height: 34px;
+    background: var(--storm-teal);
+    clip-path: polygon(
+      0% 100%, 0% 40%, 3% 55%, 7% 20%, 11% 60%, 15% 30%, 19% 65%,
+      23% 15%, 27% 50%, 31% 25%, 35% 60%, 39% 35%, 43% 70%, 47% 20%,
+      51% 55%, 55% 30%, 59% 65%, 63% 15%, 67% 50%, 71% 25%, 75% 60%,
+      79% 35%, 83% 70%, 87% 20%, 91% 55%, 95% 30%, 100% 60%, 100% 100%
+    );
+    margin-top: -1px;
+  }
+
+  /* ===== NAV / LOG SECTIONS ===== */
+  main {
+    background: var(--storm-teal);
+    padding: 8px 20px 40px;
+  }
+
+  .section-heading {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    color: var(--brass-bright);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 22px 0 20px;
+    opacity: 0.85;
+  }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .log-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(233,220,190,0.05), rgba(233,220,190,0.02));
+    border: 1px solid rgba(169,124,63,0.35);
+    border-radius: 3px;
+    padding: 18px 18px 18px 20px;
+    position: relative;
+    min-height: 48px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .log-card:active,
+  .log-card:focus-visible {
+    border-color: var(--brass-bright);
+    background: rgba(233,220,190,0.08);
+    outline: none;
+  }
+  .log-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    background: var(--brass);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+  .log-title {
+    font-family: 'Pirata One', serif;
+    font-size: 1.5rem;
+    color: var(--parchment);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .log-title .mark {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--parchment-dim);
+    white-space: nowrap;
+    opacity: 0.75;
+  }
+  .log-desc {
+    font-size: 0.95rem;
+    color: var(--parchment-dim);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  /* wax seal footer mark */
+  footer {
+    text-align: center;
+    padding: 36px 20px 44px;
+    color: var(--parchment-dim);
+  }
+  .seal {
+    width: 46px; height: 46px;
+    border: 2px solid var(--brass);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    color: var(--brass-bright);
+    font-family: 'Pirata One', serif;
+    font-size: 1.3rem;
+  }
+  footer p {
+    font-size: 0.82rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    margin: 0;
+    color: var(--parchment-dim);
+    opacity: 0.7;
+  }
+
+  @media (min-width: 640px) {
+    .hero-content { padding: 0 48px 64px; }
+    main { padding: 10px 40px 56px; }
+  }  /* ===== FAB + NEWS/EVENTS MODAL ===== */
+  .fab {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink-black);
+    border: 2px solid var(--brass);
+    color: var(--brass-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 50;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    cursor: pointer;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6,5,4,0.7);
+    z-index: 100;
+    display: none;
+  }
+  .modal-backdrop.open { display: block; }
+
+  .modal-sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    max-height: 88vh;
+    background: var(--storm-teal);
+    border-top: 2px solid var(--brass);
+    border-radius: 14px 14px 0 0;
+    z-index: 101;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-sheet.open { display: flex; }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid rgba(169,124,63,0.25);
+  }
+  .modal-tabs {
+    display: flex;
+    gap: 8px;
+  }
+  .modal-tab {
+    background: none;
+    border: 1px solid rgba(169,124,63,0.4);
+    color: var(--parchment-dim);
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .modal-tab.active {
+    background: rgba(169,124,63,0.2);
+    color: var(--parchment);
+    border-color: var(--brass-bright);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--parchment-dim);
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .item-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item-card {
+    position: relative;
+    border: 1px solid rgba(169,124,63,0.35);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(233,220,190,0.03);
+  }
+  .item-card .item-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(160deg, #241c14, #16110c);
+  }
+  .item-card .item-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .item-card .item-label {
+    padding: 10px 14px;
+    font-family: 'Pirata One', serif;
+    font-size: 1.15rem;
+    color: var(--parchment);
+  }
+  .status-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 0.68rem;
+    font-style: italic;
+    padding: 3px 9px;
+    border-radius: 20px;
+    color: #14100a;
+    font-weight: 600;
+  }
+  .status-upcoming { background: #d9b04c; }
+  .status-active   { background: #6fa96f; }
+  .status-done     { background: #b25a5a; }
+
+  .detail-view { display: none; }
+  .detail-view.open { display: block; }
+  .detail-back {
+    background: none; border: none;
+    color: var(--brass-bright);
+    font-style: italic;
+    font-size: 0.88rem;
+    padding: 0 0 14px;
+  }
+  .detail-view img.detail-hero {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(169,124,63,0.35);
+  }
+  .detail-view h3 {
+    font-family: 'Pirata One', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--parchment);
+    margin: 14px 0 8px;
+  }
+  .detail-view p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--parchment-dim);
+    margin: 0 0 14px;
+  }
+  .gallery-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .gallery-strip img {
+    width: 84px; height: 84px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid rgba(169,124,63,0.3);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <img src="assets/hero.png" alt="Морской бой у берегов архипелага" loading="eager">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Море Антильское · 17хх год</p>
+      <h1>Меж двух<br>корон</h1>
+      <p>Текстовая ролевая игра о вольных водах между владениями Англии и Франции — там, где закон заканчивается на кромке прибоя.</p>
+    </div>
+  </section>
+
+  <div class="torn"></div>
+
+  <main>
+    <p class="section-heading">Судовой журнал</p>
+    <nav class="log-list">
+
+      <a class="log-card" href="factions.html">
+        <div class="log-title">Фракции</div>
+        <div class="log-desc">Англия, Франция, вольное братство Кайенн Рок и Ост-Антильская Компания — четыре силы архипелага.</div>
+      </a>
+
+      <a class="log-card" href="map.html">
+        <div class="log-title">Карта</div>
+        <div class="log-desc">Острова, порты и гиблые воды между двумя коронами.</div>
+      </a>
+
+      <a class="log-card" href="lore.html">
+        <div class="log-title">Лор</div>
+        <div class="log-desc">История архипелага, ключевые события и то, что знают все на этих островах.</div>
+      </a>
+
+      <a class="log-card" href="#" aria-disabled="true">
+        <div class="log-title">Правила <span class="mark">в работе</span></div>
+        <div class="log-desc">Как устроена игра, чего ждать от мастера и от других игроков.</div>
+      </a>
+
+      <a class="log-card" href="#" aria-disabled="true">
+        <div class="log-title">Анкета <span class="mark">в работе</span></div>
+        <div class="log-desc">Создание персонажа — кто он, откуда, на чьей он стороне.</div>
+      </a>
+
+    </nav>
+  </main>
+
+  <footer>
+    <div class="seal">⚓</div>
+    <p>Порт Афино принимает всех — вопросов не задаёт</p>
+  </footer>
+  <!-- FAB -->
+  <button class="fab" id="fabBtn" aria-label="Новости и события">📜</button>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-header">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabNews">Новости</button>
+        <button class="modal-tab" id="tabEvents">События</button>
+      </div>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- LIST VIEW -->
+      <div class="item-grid" id="listView"></div>
+
+      <!-- DETAIL VIEW -->
+      <div class="detail-view" id="detailView">
+        <button class="detail-back" id="detailBackBtn">← назад к списку</button>
+        <img class="detail-hero" id="detailImg" src="" alt="">
+        <h3 id="detailTitle"></h3>
+        <p id="detailText"></p>
+        <div class="gallery-strip" id="detailGallery"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // новости и события хранятся как отдельные папки: content/news/<id>/data.json
+    // список id берётся из content/news/manifest.json (и так же для events)
+    var newsData = [];
+    var eventsData = [];
+    var newsLoaded = false;
+    var eventsLoaded = false;
+    var currentTab = "news";
+
+    // грузит один раздел (news или events): манифест + data.json каждой папки
+    function loadSection(section, callback) {
+      var basePath = "content/" + section + "/";
+      fetch(basePath + "manifest.json")
+        .then(function (res) { return res.json(); })
+        .then(function (ids) {
+          var promises = [];
+          for (var i = 0; i < ids.length; i++) {
+            promises.push(
+              fetch(basePath + ids[i] + "/data.json")
+                .then(function (res) { return res.json(); })
+                .then((function (id) {
+                  return function (item) {
+                    // приводим пути картинок к полным, относительно папки записи
+                    var folder = basePath + id + "/";
+                    item.cover = folder + item.cover;
+                    for (var g = 0; g < item.gallery.length; g++) {
+                      item.gallery[g] = folder + item.gallery[g];
+                    }
+                    return item;
+                  };
+                })(ids[i]))
+            );
+          }
+          Promise.all(promises).then(callback);
+        })
+        .catch(function (err) {
+          console.error("Не удалось загрузить " + section, err);
+          callback([]);
+        });
+    }
+
+    function renderList() {
+      var listView = document.getElementById("listView");
+      var data = currentTab === "news" ? newsData : eventsData;
+      var html = "";
+      for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        var badge = "";
+        if (item.status) {
+          badge = '<span class="status-badge status-' + item.status + '">' + item.statusLabel + '</span>';
+        }
+        html += '<div class="item-card" data-index="' + i + '">' +
+                  badge +
+                  '<div class="item-img"><img src="' + item.cover + '" alt="' + item.title + '" onerror="this.style.opacity=0"></div>' +
+                  '<div class="item-label">' + item.title + '</div>' +
+                '</div>';
+      }
+      listView.innerHTML = html || '<p style="color:var(--parchment-dim); font-style:italic; text-align:center; padding:20px 0;">Пока пусто</p>';
+
+      var cards = listView.querySelectorAll(".item-card");
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].addEventListener("click", function () {
+          openDetail(parseInt(this.getAttribute("data-index"), 10));
+        });
+      }
+    }
+
+    function openDetail(index) {
+      var data = currentTab === "news" ? newsData : eventsData;
+      var item = data[index];
+
+      document.getElementById("detailImg").src = item.cover;
+      document.getElementById("detailTitle").textContent = item.title;
+      document.getElementById("detailText").textContent = item.text;
+
+      var gallery = document.getElementById("detailGallery");
+      var galHtml = "";
+      for (var g = 0; g < item.gallery.length; g++) {
+        galHtml += '<img src="' + item.gallery[g] + '" alt="" onerror="this.style.display=\'none\'">';
+      }
+      gallery.innerHTML = galHtml;
+
+      document.getElementById("listView").style.display = "none";
+      document.getElementById("detailView").classList.add("open");
+    }
+
+    function closeDetail() {
+      document.getElementById("detailView").classList.remove("open");
+      document.getElementById("listView").style.display = "flex";
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabNews").classList.toggle("active", tab === "news");
+      document.getElementById("tabEvents").classList.toggle("active", tab === "events");
+      closeDetail();
+      ensureLoadedAndRender();
+    }
+
+    // грузит нужный раздел один раз, потом просто рендерит из кэша
+    function ensureLoadedAndRender() {
+      if (currentTab === "news" && !newsLoaded) {
+        loadSection("news", function (data) {
+          newsData = data;
+          newsLoaded = true;
+          renderList();
+        });
+      } else if (currentTab === "events" && !eventsLoaded) {
+        loadSection("events", function (data) {
+          eventsData = data;
+          eventsLoaded = true;
+          renderList();
+        });
+      } else {
+        renderList();
+      }
+    }
+
+    function openModal() {
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("modalSheet").classList.add("open");
+      ensureLoadedAndRender();
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.getElementById("modalSheet").classList.remove("open");
+      closeDetail();
+    }
+
+    document.getElementById("fabBtn").addEventListener("click", openModal);
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", closeModal);
+    document.getElementById("tabNews").addEventListener("click", function () { switchTab("news"); });
+    document.getElementById("tabEvents").addEventListener("click", function () { switchTab("events"); });
+    document.getElementById("detailBackBtn").addEventListener("click", closeDetail);
+  </script>
+
+</body>
+</html>
